@@ -1,3 +1,4 @@
+
 /* =========================
    GENERAL
 ========================= */
@@ -30,7 +31,6 @@ body {
     align-items: center;
     justify-content: center;
     text-align: center;
-
     background:
         linear-gradient(
             rgba(241, 240, 234, 0.92),
@@ -40,7 +40,6 @@ body {
 
     background-size: cover;
     background-position: center;
-
     transition: opacity 1s ease;
 }
 
@@ -50,8 +49,8 @@ body {
 }
 
 .eyebrow {
-    font-size: 0.7rem;
-    letter-spacing: 0.25em;
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
     color: #68756a;
     margin-bottom: 30px;
 }
@@ -62,6 +61,7 @@ h1 {
     line-height: 0.85;
     font-weight: 400;
     letter-spacing: -0.04em;
+    animation: fadeUp 1.5s ease both;
 }
 
 .intro-text {
@@ -73,25 +73,22 @@ h1 {
 .begin-button {
     margin-top: 35px;
     padding: 13px 30px;
-
     border: 1px solid #465247;
     background: transparent;
     color: #465247;
-
     font-family: "Inter", sans-serif;
     font-size: 0.75rem;
     letter-spacing: 0.15em;
-
     cursor: pointer;
-
-    transition:
-        background 0.3s ease,
-        color 0.3s ease;
+    transition: all 0.4s ease;
 }
 
 .begin-button:hover {
     background: #465247;
     color: #f1f0ea;
+    letter-spacing: 0.3em;
+    box-shadow: 0 5px 20px rgba(70, 82, 71, 0.15);
+    transform: translateY(-3px);
 }
 
 
@@ -110,29 +107,28 @@ h1 {
 .scene {
     min-height: 100vh;
     padding: 100px 8vw;
-
     display: flex;
     flex-direction: column;
     justify-content: center;
-
     border-bottom: 1px solid rgba(70, 82, 71, 0.15);
-
-    transition:
-        background 1s ease,
-        color 1s ease;
+    transition: background 1s ease, color 1s ease;
+    position: relative;
 }
 
 .scene-number {
-    font-size: 0.7rem;
-    letter-spacing: 0.18em;
+    font-size: 0.9rem;
+    letter-spacing: 0.22em;
+    font-weight: 600;
     color: #68756a;
-    margin-bottom: 50px;
+    margin-bottom: 55px;
+    text-transform: uppercase;
 }
 
 .story-content {
     max-width: 700px;
     margin: 0 auto;
     width: 100%;
+    animation: fadeUp 1.2s ease both;
 }
 
 
@@ -144,18 +140,23 @@ h1 {
     font-size: 1.1rem;
     margin-bottom: 25px;
     max-width: 620px;
+    transition: color 0.3s ease;
 }
 
 .spoken,
 .voice {
     margin: 40px 0;
     padding-left: 25px;
-
     font-size: 1.2rem;
+    transition: all 0.4s ease;
 }
 
 .spoken.helly {
     border-left: 3px solid #171817;
+}
+
+.spoken.helly:hover {
+    padding-left: 35px;
 }
 
 .voice {
@@ -163,26 +164,31 @@ h1 {
     color: #465247;
 }
 
+.voice:hover {
+    padding-left: 35px;
+}
+
 .speaker-label {
     display: block;
-
-    font-size: 0.65rem;
+    font-size: 0.7rem;
     font-weight: 700;
-    letter-spacing: 0.16em;
-
+    letter-spacing: 0.2em;
     margin-bottom: 8px;
 }
 
 .thought {
     margin: 35px 0;
-
     color: #68756a;
-
     font-family: "DM Serif Display", serif;
     font-size: 1.4rem;
     font-style: italic;
-
     max-width: 600px;
+    transition: all 0.4s ease;
+}
+
+.thought:hover {
+    transform: translateX(8px);
+    color: #465247;
 }
 
 .thought-mark {
@@ -203,51 +209,39 @@ h1 {
 
 .interactive-word {
     display: inline-block;
-
     margin: 35px 0 15px;
-
     border: none;
     border-bottom: 2px dotted #68756a;
-
     background: transparent;
-
     color: #465247;
-
     font-family: "Inter", sans-serif;
     font-size: 0.9rem;
     font-weight: 700;
     letter-spacing: 0.15em;
-
     cursor: pointer;
-
-    transition:
-        color 0.3s ease,
-        border-color 0.3s ease;
+    transition: all 0.35s ease;
 }
 
 .interactive-word:hover,
 .interactive-word:focus {
     color: #171817;
-    border-color: #171817;
+    letter-spacing: 0.25em;
+    border-bottom: 2px solid #171817;
+    transform: translateY(-3px);
+    outline-offset: 5px;
 }
 
 .hidden-thought {
     display: none;
-
     margin: 0 0 35px;
-
     padding: 20px;
-
     background: rgba(104, 117, 106, 0.08);
     border-left: 2px solid #68756a;
-
     color: #68756a;
-
     font-family: "DM Serif Display", serif;
     font-size: 1.1rem;
     font-style: italic;
-
-    animation: appear 0.4s ease;
+    animation: appear 0.6s ease;
 }
 
 .hidden-thought.visible {
@@ -257,7 +251,24 @@ h1 {
 @keyframes appear {
     from {
         opacity: 0;
-        transform: translateY(8px);
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
     }
 
     to {
@@ -291,6 +302,16 @@ h1 {
     background: #d9ddd4;
 }
 
+/* Subtle atmosphere effect */
+
+.scene:hover {
+    background-image:
+        linear-gradient(
+            rgba(255, 255, 255, 0.08),
+            rgba(104, 117, 106, 0.04)
+        );
+}
+
 
 /* =========================
    ENDING
@@ -298,15 +319,11 @@ h1 {
 
 .ending {
     min-height: 100vh;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     text-align: center;
-
     padding: 80px 30px;
-
     background: #171817;
     color: #f1f0ea;
 }
@@ -317,10 +334,11 @@ h1 {
 
 .ending h2 {
     font-family: "DM Serif Display", serif;
-    font-size: clamp(3rem, 8vw, 7rem);
+    font-size: clamp(3.5rem, 9vw, 7.5rem);
     font-weight: 400;
-
     margin-bottom: 50px;
+    letter-spacing: 0.02em;
+    animation: fadeUp 1.5s ease both;
 }
 
 .ending p {
@@ -335,24 +353,22 @@ h1 {
 
 .restart-button {
     margin-top: 40px;
-
     padding: 12px 25px;
-
     background: transparent;
     border: 1px solid #a6a7a1;
-
     color: #f1f0ea;
-
     font-family: "Inter", sans-serif;
     font-size: 0.7rem;
     letter-spacing: 0.15em;
-
     cursor: pointer;
+    transition: all 0.4s ease;
 }
 
 .restart-button:hover {
     background: #f1f0ea;
     color: #171817;
+    letter-spacing: 0.25em;
+    transform: translateY(-3px);
 }
 
 
@@ -384,8 +400,14 @@ h1 {
     }
 
     .scene-number {
+        font-size: 0.8rem;
         margin-bottom: 35px;
     }
+
+    .ending h2 {
+        font-size: clamp(3rem, 12vw, 5rem);
+    }
+
 }
 
 
@@ -405,4 +427,5 @@ h1 {
         animation-duration: 0.01ms !important;
         transition-duration: 0.01ms !important;
     }
+
 }
